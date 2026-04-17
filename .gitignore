@@ -1,0 +1,60 @@
+# ===== MÔI TRƯỜNG ẢO =====
+venv/
+env/
+.venv/
+ENV/
+
+# ===== PYTHON CACHE =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+
+# ===== JUPYTER =====
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ===== IDE / EDITOR =====
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# ===== DỮ LIỆU CÁ NHÂN (KHÔNG ĐẨY LÊN) =====
+users.json
+user_data/
+trained_models/
+*.pkl
+*.joblib
+
+# ===== DỮ LIỆU LỚN =====
+data/*.csv
+data/*.xlsx
+!data/README.md
+!data/.gitkeep
+
+# ===== FIGURES (TÙY CHỌN) =====
+figures/*.png
+figures/*.jpg
+!figures/.gitkeep
+
+# ===== STREAMLIT =====
+.streamlit/secrets.toml
+
+# ===== LOG =====
+*.log
+logs/
+
+# ===== ENV VARIABLES =====
+.env
+.env.local
+
+# ===== OS =====
+Thumbs.db
+desktop.ini
