@@ -26,10 +26,10 @@ def fill_missing(df):
     for col in numeric_cols:
         if df[col].isnull().sum() > 0:
             median_val = df[col].median()
-            df[col].fillna(median_val, inplace=True)
-            print(f'  - Điền {col}: median = {median_val:.2f}')
+            df[col] = df[col].fillna(median_val)
+            print(f'  - Dien {col}: median = {median_val:.2f}')
     
-    print(f'[OK] Số giá trị thiếu còn lại: {df.isnull().sum().sum()}')
+    print(f'[OK] So gia tri thieu con lai: {int(df.isnull().sum().sum())}')
     return df
 
 
@@ -66,7 +66,7 @@ def cap_outliers(df, lower_q=0.01, upper_q=0.99):
         q_lo = df[col].quantile(lower_q)
         q_hi = df[col].quantile(upper_q)
         df[col] = df[col].clip(lower=q_lo, upper=q_hi)
-    print(f'[OK] Đã cap outliers ở phân vị {lower_q*100:.0f}%-{upper_q*100:.0f}%')
+    print(f'[OK] Cap outliers at quantile {lower_q*100:.0f}%-{upper_q*100:.0f}%')
     return df
 
 

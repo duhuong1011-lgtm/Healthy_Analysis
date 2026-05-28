@@ -91,7 +91,7 @@ def get_css(dark_mode=False):
     <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap');
     
-    /* ẨN MENU HAMBURGER GÓC PHẢI VÀ FOOTER "Made with Streamlit" */
+    /* Chỉ ẩn menu mặc định + footer, KHÔNG ẩn header toggle sidebar */
     #MainMenu {{visibility: hidden;}}
     footer {{visibility: hidden;}}
     
@@ -100,6 +100,9 @@ def get_css(dark_mode=False):
     header[data-testid="stHeader"] {{
         background: transparent;
         height: 3rem;
+        visibility: visible !important;
+        display: block !important;
+        z-index: 999998 !important;
     }}
     
     /* Nút toggle sidebar - LUÔN HIỂN THỊ RÕ */
@@ -162,6 +165,9 @@ def get_css(dark_mode=False):
     section[data-testid="stSidebar"] {{
         background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
         min-width: 280px !important;
+        transform: none !important;
+        visibility: visible !important;
+        display: block !important;
     }}
     
     section[data-testid="stSidebar"] * {{
@@ -891,7 +897,7 @@ with st.sidebar:
                 "margin": "4px 0",
                 "padding": "10px 14px",
                 "border-radius": "10px",
-                "color": "black",
+                "color": "#e2e8f0",
                 "font-weight": "500",
                 "background-color": "transparent",
                 "transition": "all 0.25s ease",

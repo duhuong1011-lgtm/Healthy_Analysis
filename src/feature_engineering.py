@@ -56,23 +56,23 @@ def classify_blood_pressure(row):
 
 def create_features(df):
     """Pipeline tạo tất cả biến phái sinh."""
-    print('\n=== TẠO BIẾN PHÁI SINH ===')
+    print('\n=== CREATE FEATURE ENGINEERING ===')
     
     df = calculate_bmi(df)
     df['BMI_group'] = df['BMI'].apply(classify_bmi)
-    print('[OK] Đã tạo: BMI, BMI_group')
+    print('[OK] Created: BMI, BMI_group')
     
     df['age_group'] = df['age'].apply(classify_age)
-    print('[OK] Đã tạo: age_group')
+    print('[OK] Created: age_group')
     
     df['BP_group'] = df.apply(classify_blood_pressure, axis=1)
-    print('[OK] Đã tạo: BP_group')
+    print('[OK] Created: BP_group')
     
     df['gender_encoded'] = LabelEncoder().fit_transform(df['gender'])
-    print('[OK] Đã tạo: gender_encoded (F=0, M=1)')
+    print('[OK] Created: gender_encoded (F=0, M=1)')
     
-    print(f'\nMẫu dữ liệu sau feature engineering:')
-    print(df[['BMI', 'BMI_group', 'age_group', 'BP_group', 'gender_encoded']].head())
+    print('\nFeature engineering completed.')
+    print('Columns added: BMI, BMI_group, age_group, BP_group, gender_encoded')
     
     return df
 

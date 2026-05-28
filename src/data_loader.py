@@ -95,23 +95,23 @@ def load_data():
             try:
                 df = pd.read_csv(CSV_PATH)
                 if len(df) > 0:
-                    print(f'[OK] Đã tải dataset từ: {CSV_PATH}')
+                    print(f'[OK] Loaded dataset from: {CSV_PATH}')
                     need_generate = False
                 else:
-                    print(f'[WARN] File {CSV_PATH} không có dữ liệu. Sinh lại...')
+                    print(f'[WARN] File {CSV_PATH} is empty. Generating new data...')
             except Exception as e:
-                print(f'[WARN] File {CSV_PATH} bị lỗi: {e}. Sinh lại...')
+                print(f'[WARN] File {CSV_PATH} failed: {e}. Generating new data...')
         else:
-            print(f'[WARN] File {CSV_PATH} rỗng. Sinh lại...')
+            print(f'[WARN] File {CSV_PATH} is empty. Generating new data...')
     else:
-        print(f'[INFO] Không tìm thấy {CSV_PATH}. Sinh dữ liệu tổng hợp...')
+        print(f'[INFO] {CSV_PATH} not found. Generating synthetic data...')
     
     if need_generate:
         df = generate_synthetic_data()
         df.to_csv(CSV_PATH, index=False)
-        print(f'[OK] Đã lưu dữ liệu tổng hợp vào: {CSV_PATH}')
+        print(f'[OK] Saved synthetic data to: {CSV_PATH}')
     
-    print(f'     Kích thước: {df.shape[0]} dòng × {df.shape[1]} cột\n')
+    print(f'     Size: {df.shape[0]} rows × {df.shape[1]} cols\n')
     return df
 
 if __name__ == '__main__':
